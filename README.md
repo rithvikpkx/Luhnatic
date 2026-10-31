@@ -17,16 +17,77 @@ The CLI has three basic operations:
 - `validate` --> checks whether the passed in number satisfies the Luhn checksum
 
   ```bash
-  $ ./Luhnatic validate 79927398713
+  $ ./luhnatic validate 79927398713
   ---VALID LUHN NUM: 79927398713---
 
-  $ ./Luhnatic validate 4552720412345678
+  $ ./luhnatic validate 4552720412345678
   ---INVALID LUHN NUM: 4552720412345678---
   ```
 
 - `generate` --> generates a number of the given length with valid Luhn digits
 
+```bash
+$ ./luhnatic generate 5
+65268
+
+$ ./luhnatic generate 5
+54304
+
+$ ./luhnatic generate 8
+48135982
+```
+
 - `explain` --> shows how the checksum is calculated for a given number in detail
+
+```bash
+$ ./luhnatic explain 703
+Number: 703
+Start running sum at 0: sum(0)
+Start from the rightmost digit and move leftward
+
+---
+Current Digit: 3
+Non Double Digit
+Add to sum: sum(3) = sum(0) + digit(3)
+---
+Current Digit: 0
+Double Digit
+Double: digit(0) * 2 = 0
+Single Digit Product
+Add to sum: sum(3) = sum(3) + summed digits(0)
+---
+Current Digit: 7
+Non Double Digit
+Add to sum: sum(10) = sum(3) + digit(7)
+---
+Final Sum: 10
+sum(10) % 10 == 0
+VALID LUHN NUMBER
+
+$ ./luhnatic explain 415
+Number: 415
+Start running sum at 0: sum(0)
+Start from the rightmost digit and move leftward
+
+---
+Current Digit: 5
+Non Double Digit
+Add to sum: sum(5) = sum(0) + digit(5)
+---
+Current Digit: 1
+Double Digit
+Double: digit(1) * 2 = 2
+Single Digit Product
+Add to sum: sum(7) = sum(5) + summed digits(2)
+---
+Current Digit: 4
+Non Double Digit
+Add to sum: sum(11) = sum(7) + digit(4)
+---
+Final Sum: 11
+sum(11) % 10 != 0
+INVALID LUHN NUMBER
+```
 
 ## Why did I build this?
 
