@@ -34,10 +34,10 @@ The CLI has three basic operations:
 
   ```bash
   $ ./luhnatic validate 79927398713
-  ---VALID LUHN NUM: 79927398713---
+  VALID LUHN NUM: 79927398713
 
   $ ./luhnatic validate 4552720412345678
-  ---INVALID LUHN NUM: 4552720412345678---
+  INVALID LUHN NUM: 4552720412345678
   ```
 
 - `generate` --> generates a number of the given length with valid Luhn digits

@@ -149,11 +149,19 @@ int explain(char *num_str, FILE *fp, bool *is_valid) {
   return SUCCESS;
 }
 
-// TODO: implement
 int generate(long len, FILE *fp) {
-  srand(time(NULL));
+  if (!len || !fp || len <= 0) {
+    return BAD_INPUT;
+  }
+
+  srand(time(NULL)); /* Known weak randomness. If you run it quickly it will give the same result
+                        because it's seeded on time. I don't really want to deal with randomness
+                        stuff right so it's a little hacky. */
 
   int *digit_arr = calloc((size_t)len, sizeof(int));
+  if (!digit_arr) {
+    return FAILURE;
+  }
 
   int running_sum = 0;
   int double_digit = 1;
@@ -179,12 +187,19 @@ int generate(long len, FILE *fp) {
     }
   }
 
-  digit_arr[len - 1] = 10 - running_sum % 10;
+  if ((running_sum % 10) != 0) {
+    digit_arr[len - 1] = 10 - running_sum % 10;
+  } else {
+    digit_arr[len - 1] = 0;
+  }
 
   for (int i = 0; i < len; i++) {
     fprintf(fp, "%d", digit_arr[i]);
   }
   fprintf(fp, "\n");
+
+  free(digit_arr);
+  digit_arr = NULL;
 
   return SUCCESS;
 }

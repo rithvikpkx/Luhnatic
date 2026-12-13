@@ -32,10 +32,14 @@ int validate(char *num_str);
 /**
  * Generates a valid Luhn number of the desired length.
  * Uses random numbers so same size doesn't always generate same number.
+ * Known issue with randomness. It's weak randomness since it's seeded on current time, so quick
+ * successive calls will generate the same output.
  *
  * @brief Randomly generates valid Luhn number of desired size
  * @param len The length of the desired valid Luhn number
- * @return A valid luhn number of length @p len
+ * @param fp The file pointer to print generated number to
+ * @return BAD_INPUT (-1) if bad input, FAILURE (1) if memory allocation fails, or SUCCESS (0) if
+ * successfully generated a valid Luhn number of length len
  */
 int generate(long len, FILE *fp);
 

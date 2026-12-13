@@ -1,5 +1,6 @@
 #include "luhnatic.h"
 
+#include <errno.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -71,7 +72,17 @@ int main(int argc, char *argv[]) {
       return BAD_CLI_INVOCATION;
     }
   } else if (command == CMD_GENERATE) {
-    generate(atoi(argv[2]), stdout);
+    char *end_ptr = NULL;
+    errno = 0;
+    long len = strtol(argv[2], &end_ptr, 10);
+
+    bool is_bad_num = end_ptr == argv[2] || *end_ptr != '\0' || errno == ERANGE;
+
+    if (is_bad_num || generate(len, stdout) != SUCCESS) {
+      fprintf(stderr, "BAD ARGUMENT\n");
+      print_usage(stderr);
+      return BAD_CLI_INVOCATION;
+    }
   } else if (command == CMD_EXPLAIN) {
     int ret_val = explain(argv[2], stdout, NULL /* is_valid not needed */);
 
