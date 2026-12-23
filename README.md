@@ -1,12 +1,17 @@
 # Luhnatic
 
-> Luhnatic is a small C project for exploring the **Luhn algorithm**, which is used to validate credit card numbers. I built it as a simple way to understand how the algorithm works and play around with generating and validating test card numbers.
-
 ## Topics
 
 `C` · `Luhn Algorithm` · `Checksums` · `CLI` · `Input Validation` · `String Processing` · `Modular Arithmetic` · `Command-Line Tools`
 
-[Luhn's Algorithm Stripe Article](https://stripe.com/resources/more/how-to-use-the-luhn-algorithm-a-guide-in-applications-for-businesses)
+> [!NOTE]
+> No AI was used in the making of this project, from all the code to this README. This is premium, pure, artisanal, handcrafted, handwritten goodness :)
+
+---
+
+> **Summary:** Luhnatic is a small C project for exploring the **Luhn algorithm**, which is used to validate credit card numbers. I built it as a simple way to understand how the algorithm works and play around with generating and validating test card numbers.
+
+The article that started it all: [Luhn's Algorithm Stripe Article](https://stripe.com/resources/more/how-to-use-the-luhn-algorithm-a-guide-in-applications-for-businesses)
 
 ## Installation
 
